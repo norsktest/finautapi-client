@@ -115,6 +115,7 @@ user = client.users.update(user_id=123, user_data={...})
 user = client.users.partial_update(user_id=123, user_data={...})
 
 # Search helpers
+found = client.users.lookup('12345678901')  # persnr in the POST body: {'id', 'encoded_userid'} or None
 user = client.users.search_by_persnr('12345678901')
 user = client.users.search_by_employee_alias('EMP001')
 ```
@@ -382,6 +383,10 @@ For issues, questions, or contributions:
 ## Changelog
 
 ### Unreleased
+- `users.lookup(persnr)` uses the API's `POST user/lookup/`: the persnr goes in
+  the request body instead of a `?persnr=` query string, and the answer is the
+  user's `id` and `encoded_userid` (None if none of your users has it). Needs
+  finautapi with FIN-734 deployed
 - `competency_results.record_completion()` / `create()` send the fields the
   API requires (`goal` and `reward_type` as links, `finished`, `value`, ...);
   the old `goal_id`/`passed_date` signature never worked against the server
