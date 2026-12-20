@@ -2,6 +2,8 @@
 
 from typing import Dict, Any, List, Optional
 
+from ..exceptions import NotFoundError
+
 
 class UserResource:
     """Handle user-related API operations."""
@@ -116,6 +118,27 @@ class UserResource:
             Updated user details
         """
         return self.client.patch(f"{self.endpoint}/{user_id}/", json=user_data)
+
+    def lookup(self, persnr: str) -> Optional[Dict[str, Any]]:
+        """
+        Find one of your users by Norwegian SSN without putting it in a URL.
+
+        POSTs the persnr in the JSON body to ``user/lookup/``, so it is not
+        written to access logs the way ``list(persnr=...)`` is. Use the
+        returned ``id`` or ``encoded_userid`` in later calls.
+
+        Args:
+            persnr: Norwegian social security number (fødselsnummer)
+
+        Returns:
+            ``{'id': <user url>, 'encoded_userid': <encrypted id>}``, or None
+            when none of your users has this persnr (also when the person
+            exists in FinAut but is not your subordinate)
+        """
+        try:
+            return self.client.post(f"{self.endpoint}/lookup/", json={'persnr': persnr})
+        except NotFoundError:
+            return None
 
     def search_by_persnr(self, persnr: str) -> Optional[Dict[str, Any]]:
         """

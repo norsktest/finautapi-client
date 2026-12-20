@@ -166,6 +166,7 @@ tests/
 ├── test_auth.py                   # Auth handler tests
 ├── test_competency_result.py      # competency_results vs the server's contract
 ├── test_results.py                # get_all() paging and result helpers
+├── test_users.py                  # users.lookup() vs the server's POST user/lookup/
 ├── test_webhooks.py               # signature verification
 └── __init__.py
 
